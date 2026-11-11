@@ -7,7 +7,8 @@ description: >-
   traps and open-ended whiteboard prompts. Use when the user asks to be quizzed on
   a doc, e.g. "/quiz ~/Documents/ClaudeProjects/outbox-explained.md", "quiz me on
   2.03", or "make a quiz for the DDD guide". Output is <out>/<slug>.html, built
-  from a validated JSON data file via the bundled template + builder.
+  from a validated JSON data file via the bundled template + builder. For a live,
+  adaptive tutoring session in chat, use socratic-tutor.
 ---
 
 # Document quiz generator

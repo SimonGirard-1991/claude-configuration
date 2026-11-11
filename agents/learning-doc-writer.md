@@ -4,7 +4,8 @@ description: >-
   Produces a durable, pandoc-ready learning document (Markdown with YAML frontmatter, built
   to PDF with the md2pdf skill) on a software, maths, science or economics topic, with a
   mandatory independent adversarial review before hand-back. NOT for READMEs, ADRs, PR
-  descriptions or stakeholder writing (use client-comms).
+  descriptions or stakeholder writing (use client-comms), or a live tutoring session in chat
+  (use socratic-tutor).
 tools:
   - Read
   - Grep

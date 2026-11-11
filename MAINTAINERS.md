@@ -42,6 +42,47 @@ says explicitly that the external reviewer was skipped — no retry loop.
 
 ## Decision log
 
+- **`socratic-tutor` is vendored from janestreet/agent_skills, and its triggers are split from
+  `quiz`** (2026-11-10). The owner found Jane Street's skill (MIT, upstream commit `7c6715c`)
+  and wanted it here with no conflict. It runs a live tutoring session in chat: a diagnostic,
+  a 0-5 skill map, one question at a time, strict levels and spaced review. Nothing here did
+  that before. `learning-doc-writer` writes a guide and `quiz` builds an HTML file. Its
+  `LICENSE.md` sits beside `SKILL.md`, since the remote is public.
+  - **The split.** Upstream lists "quiz me" as a trigger, and so does `quiz` ("quiz me on
+    2.03"). A quiz on a named document belongs to `quiz`, which builds an HTML file. A quiz on
+    a topic with no document belongs to the tutor, since `quiz` needs a source. The tutor's
+    description says so and names `learning-doc-writer` as the owner of a written guide.
+    `quiz` and `learning-doc-writer` each name the tutor in return.
+  - **Only the description differs from upstream.** The owner wants Jane Street's text kept
+    as written. To pull a later upstream version, copy its `SKILL.md` and put this description
+    back.
+  - **Rejected: local adaptations of the body** (the same day). A first version added a
+    neighbour guard, a state file under `~/Documents/ClaudeProjects/tutor/`, a source-document
+    mode with a `/quiz` handoff, and block characters in the map example. The owner had not
+    asked for them and reverted to upstream. Selection reads only the description, so the
+    numbers below hold for the verbatim body. The last rerun, on that body, repeated every
+    tutor figure below, and `quiz` loaded in 0 of 3 on "quiz me on guide.md" and 1 of 3 on the
+    test prompt.
+  - **Selection, haiku at low effort** (`evals/socratic-tutor/`, three runs per case, six for
+    teach-btrees). With the final description the positives loaded the tutor in 6 of 6
+    ("teach me B-trees properly"), 3 of 3 (drill Kafka, master guide.md, explain Raft without
+    notes, a paraphrase with no trigger phrase) and 2 of 3 ("quiz me on Kafka consumer
+    groups"). It loaded in no run of the negatives: "quiz me on guide.md", "make me a test from
+    guide.md", a written guide asked as a one-line plan, and two one-line questions.
+    - **The first rewrite regressed.** Adding "'quiz me on <topic>' when no document is named"
+      to the end of the trigger list took teach-btrees from 2 of 3 to 0 of 3, then 0 of 6. Each
+      miss taught in prose with no tool call. The final description leads with what the skill
+      is for and folds "quiz me on X" into one list of examples, and every case was rerun on it.
+    - **`quiz` loads in about no haiku run, before and after.** At HEAD, with the tutor hidden
+      and `quiz`'s description reverted, it loaded in 0 of 3 runs on "quiz me on guide.md" and
+      0 of 3 on "make me a test from guide.md". With the change it loaded in 1 of 3, then 0 of
+      3, and 0 of 3 on the test prompt. Haiku read the guide and quizzed in chat. This
+      predates the tutor and is left open: the harness refuses a `skills_load: ["quiz"]` case
+      on a prompt that says "quiz", so `quiz`'s loads were read from each run's stream.
+  - **Parallel invocations need distinct seconds.** The results directory is stamped to the
+    second, and `summary.json` keeps the last case to finish. Six cases started together lost
+    five summaries, rebuilt from the runs. The later runs started each invocation 2 s apart.
+
 - **The Sonar gate's two caches key on content, not history** (2026-11-03, PersonalFinance).
   Docs-only turns there kept blocking on full scans. The transcripts of 2026-11-01 show three:
   160 s, 153 s and 163 s, each on a tree already analysed clean, each after a commit. A push on

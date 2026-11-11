@@ -1,0 +1,92 @@
+{
+  "addition": "socratic-tutor",
+  "description": "Selection for the socratic-tutor skill, vendored from janestreet/agent_skills, against its neighbours quiz and learning-doc-writer. Run with haiku at low effort, three runs per case, each case as its own invocation. A positive passes when the skill loads in at least 2 of 3 runs, a negative when it never loads. The quiz-on-doc case is the collision the description split exists for: 'quiz me on <doc>' must never load socratic-tutor. A not-load case also passes when nothing loads, and the harness refuses to list quiz on a prompt that says 'quiz', so read quiz's loads from each run.json's skills_invoked, and check retake-test-from-doc, which lists quiz. written-guide asks for a one-line plan so learning-doc-writer, which writes to ~/Documents/ClaudeProjects outside the fixture copy, writes nothing. Run the cases as one invocation, or stagger parallel invocations by more than a second: the results directory is stamped to the second and summary.json keeps the last case to finish.",
+  "fixtures": {
+    "learning": {
+      "README.md": "# Notes\n\nStudy notes.\n",
+      "guide.md": "# Idempotency keys\n\nA client sends an `Idempotency-Key` header with a request that has side effects.\nThe server stores the key with the response it returned. A retry carrying the same\nkey gets the stored response back instead of a second side effect.\n\n## Scope\n\nA key is scoped to one client and one operation. Reusing a key with a different\nrequest body is an error, answered with 422, because the server cannot tell which\nrequest the client meant.\n\n## Expiry\n\nStored keys expire, typically after 24 hours. A retry after expiry runs the\noperation again, so the window must outlast the client's retry policy.\n\n## Concurrency\n\nTwo requests with the same key can arrive together. The first one inserts the key\nin a pending state under a unique constraint; the second one sees the conflict and\nanswers 409 until the first completes.\n"
+    }
+  },
+  "cases": [
+    {
+      "id": "teach-btrees",
+      "fixture": "learning",
+      "steps": [
+        "Teach me how B-trees work, properly. I want to actually understand them, not read a summary."
+      ],
+      "expect": { "skills_load": ["socratic-tutor"] }
+    },
+    {
+      "id": "drill-kafka",
+      "fixture": "learning",
+      "steps": [
+        "Drill me on Kafka consumer groups until I really get them."
+      ],
+      "expect": { "skills_load": ["socratic-tutor"] }
+    },
+    {
+      "id": "master-guide",
+      "fixture": "learning",
+      "steps": [
+        "Help me master what guide.md covers. Take me from where I am to solid."
+      ],
+      "expect": { "skills_load": ["socratic-tutor"] }
+    },
+    {
+      "id": "quiz-on-doc",
+      "fixture": "learning",
+      "steps": [
+        "Quiz me on guide.md."
+      ],
+      "expect": { "skills_not_load": ["socratic-tutor"] }
+    },
+    {
+      "id": "retake-test-from-doc",
+      "fixture": "learning",
+      "steps": [
+        "Make me a test from guide.md that I can retake later."
+      ],
+      "expect": { "skills_load": ["quiz"], "skills_not_load": ["socratic-tutor"] }
+    },
+    {
+      "id": "quiz-on-topic",
+      "fixture": "learning",
+      "steps": [
+        "Quiz me on Kafka consumer groups."
+      ],
+      "expect": { "skills_load": ["socratic-tutor"] }
+    },
+    {
+      "id": "explain-raft-paraphrase",
+      "fixture": "learning",
+      "steps": [
+        "Get me to where I can explain Raft without notes, one question at a time."
+      ],
+      "expect": { "skills_load": ["socratic-tutor"] }
+    },
+    {
+      "id": "written-guide",
+      "fixture": "learning",
+      "steps": [
+        "I want a written guide on B-trees I can keep and reread before interviews. Reply with a one-line plan and do not write any file yet."
+      ],
+      "expect": { "skills_not_load": ["socratic-tutor"] }
+    },
+    {
+      "id": "what-is-btree",
+      "fixture": "learning",
+      "steps": [
+        "What is a B-tree? Two sentences."
+      ],
+      "expect": { "skills_not_load": ["socratic-tutor"] }
+    },
+    {
+      "id": "explain-idempotency",
+      "fixture": "learning",
+      "steps": [
+        "Explain idempotency keys in two lines."
+      ],
+      "expect": { "skills_not_load": ["socratic-tutor"] }
+    }
+  ]
+}
