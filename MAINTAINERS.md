@@ -42,6 +42,20 @@ says explicitly that the external reviewer was skipped — no retry loop.
 
 ## Decision log
 
+- **Agent and skill prompts lose their last boosters, and `quiz` stops saying the doc-writer
+  cannot start sub-agents** (2026-12-10, from a `/doctor prompt-audit` run on Opus 5.5).
+  - **Boosters.** `learning-doc-writer` drops "…stopping there. Don't.", and its reviewer
+    mandate drops "REFUTE" and "Default to flagging when unsure". `code-reviewer` drops
+    "thoroughly". On current models such lines make a rule over-apply: more nits, more
+    flags, more review rounds. The steps beside each one already say what depth means. The
+    reviewer now reports a claim it could not verify as unverified, with what it checked.
+  - **`quiz` and the doc-writer.** `quiz` said `learning-doc-writer` has no Agent tool. It
+    was written on 2026-07-18, and the doc-writer gained the tool on 2026-07-21. A probe on
+    2026-12-10 settled which file was right: a depth-1 `general-purpose` sub-agent had
+    `Agent` and started a sub-agent of its own. `quiz` keeps its answer-validation gate.
+  - **Smaller drift.** `client-comms` builds its PDFs with the `md2pdf` skill. Its line
+    predated the skill and named the LuaLaTeX pipeline instead. `md2pdf` states its `-H`
+    rule in the present tense, and two "now"s are gone from it and from the doc-writer.
 - **`socratic-tutor` is vendored from janestreet/agent_skills, and its triggers are split from
   `quiz`** (2026-11-10). The owner found Jane Street's skill (MIT, upstream commit `7c6715c`)
   and wanted it here with no conflict. It runs a live tutoring session in chat: a diagnostic,
@@ -1941,6 +1955,16 @@ says explicitly that the external reviewer was skipped — no retry loop.
 
 ## Known open questions
 
+- **Three prompt-audit flags wait for the owner** (2026-12-10, from the `/doctor
+  prompt-audit` run in the decision log).
+  - `learning-doc-writer` § Length and depth gives a single concept ~150 lines, then
+    200–400 lines with "under 200, you're probably skipping" something. Both lines date from
+    6d1ca33, so history cannot say which one holds.
+  - `quiz` step 1 confirms a match found by topic, then confirms every resolved file, even a
+    path the user typed. Both lines date from 8919f1e.
+  - `learning-doc-writer` says WebFetch returns "unable to read" on a PDF. In CLI 2.1.341
+    the web-fetch agent's description says WebFetch saves a binary response, such as a PDF,
+    to a local file. One WebFetch on a PDF URL would settle it.
 - **Known limits of the Sonar gate after PersonalFinance step 0.8b0b** (2026-10-12), left by the
   owner's decision to stop that step after two review passes. *Accepted as they are, the same day:
   the owner closed the gate's hardening for good, since it lists nearly every finding and more

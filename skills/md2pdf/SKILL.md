@@ -73,7 +73,7 @@ and actually look at it:**
 pdftoppm -png -r 110 -f 7 -l 7 doc.pdf out   # then read out-07.png
 ```
 
-Known silent modes, and who guards them now:
+Known silent modes, and what guards each:
 
 | Symptom | Cause | Guard |
 |---|---|---|
@@ -83,10 +83,11 @@ Known silent modes, and who guards them now:
 | Document's `header-includes` vanishes | `pandoc -H` **overrides** YAML `header-includes` rather than appending | script uses `--lua-filter`, never `-H` |
 
 That last row is why the wrapping ships as a Lua filter that appends to
-`header-includes`. Adding it with `--include-in-header` deleted the document's
-own preamble — caught only because a `\definecolor` disappeared and the build
-failed loudly. A document without a custom colour would have lost its preamble
-silently. **Never add preamble content to this pipeline with `-H`.**
+`header-includes`. `--include-in-header` overrides the document's own
+`header-includes` instead of adding to them. The build fails only when the body
+uses something defined there, such as a `\definecolor` colour. Otherwise the
+preamble is lost silently. **Never add preamble content to this pipeline with
+`-H`.**
 
 ## Troubleshooting
 

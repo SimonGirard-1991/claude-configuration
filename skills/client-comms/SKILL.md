@@ -68,7 +68,7 @@ This skill encodes how to write for clients: people who are paying for outcomes,
 
 ## Formal deliverables — PDF path
 
-Proposals, scoping documents, and end-of-phase reports go out as PDFs, not raw Markdown: write pandoc-ready Markdown with YAML frontmatter and build via the existing LuaLaTeX pipeline (same toolchain as `learning-doc-writer` — see that agent's conventions for frontmatter that the template expects). Emails stay emails: no PDF for a status update.
+Proposals, scoping documents, and end-of-phase reports go out as PDFs, not raw Markdown: write pandoc-ready Markdown that opens with the YAML frontmatter set out in the `learning-doc-writer` agent, and build it with the `md2pdf` skill, never a hand-rolled pandoc command. Emails stay emails: no PDF for a status update.
 
 ## Never
 

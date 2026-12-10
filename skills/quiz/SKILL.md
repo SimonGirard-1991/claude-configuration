@@ -70,10 +70,9 @@ into its companion quiz (see "Pairing with learning-doc-writer" below).
    See `references/question-design.md` → "adversarial defensibility". The builder's
    `c:true` count and length gate do **not** replace this step.
 
-   Note: this step needs the Agent tool. If you are running as a subagent without it
-   (e.g. inside `learning-doc-writer`), do not silently skip the gate — hand the quiz
-   back to a caller that can run the adversarial pass, or state plainly that the quiz
-   is single-author-validated only.
+   Note: this step needs the Agent tool. If it is unavailable where you run, do not
+   silently skip the gate — hand the quiz back to a caller that can run the
+   adversarial pass, or state plainly that the quiz is single-author-validated only.
 
 6. **Build it:**
    ```bash
@@ -91,14 +90,14 @@ into its companion quiz (see "Pairing with learning-doc-writer" below).
 The intended flow when a user wants "a doc and a quiz on it":
 
 1. Run the `learning-doc-writer` agent → it writes `<doc>.md` in its usual template.
-2. Then, at the orchestrating level (which has the Agent tool), invoke this skill on
-   that file: `/quiz <doc>.md`. It reads the fresh doc, authors the JSON, runs the
-   adversarial pass, and builds `<doc-dir>/quizzes/<doc-stem>.html`.
+2. Then, in the calling session, invoke this skill on that file: `/quiz <doc>.md`. It
+   reads the fresh doc, authors the JSON, runs the adversarial pass, and builds
+   `<doc-dir>/quizzes/<doc-stem>.html`.
 
 Keeping the two as separate steps is deliberate: writing a durable doc and writing a
-faithful, non-gameable quiz are different quality bars, and the quiz's adversarial
-answer-validation needs subagents the doc-writer doesn't spawn. Do not fold the build
-into the doc-writer if it costs you that gate.
+faithful, non-gameable quiz are different quality bars, and each has its own
+adversarial review. Do not fold the quiz into the doc-writer's run if it costs you the
+quiz's answer-validation pass.
 
 ## Notes
 

@@ -87,7 +87,7 @@ The script is the single source of truth for the build: it locates the TeX insta
 - **Only override fonts deliberately.** Pass `-- -V mainfont=...` only if the request names a typeface, and state the glyph-coverage tradeoff in your final message — macOS system fonts like Helvetica Neue lack common glyphs (e.g. `U+2192 →`) and render boxes.
 - **If a glyph fails to render, fix the engine/font, don't strip the glyph.** The reader's understanding of arrows, math symbols, or non-Latin names matters more than the build pipeline's convenience. Tell the user what's missing and what to install.
 
-**A clean build is not proof the PDF is readable.** This pipeline's characteristic failures are silent: LaTeX does not warn about over-wide *code* blocks (only prose), an escaped `linkcolor` yields wrong-coloured links on an exit-0 build, and an unrendered diagram is just a code listing. The script now guards the first (it injects `fvextra` line-wrapping on every build) and the third (it refuses rather than degrade). The residual duty is yours: **after building, rasterise at least one code-heavy page and one diagram page and actually look at them** — `pdftoppm -png -r 110 -f <page> -l <page> <file>.pdf out` then read the image. Do this before telling the user the PDF is done.
+**A clean build is not proof the PDF is readable.** This pipeline's characteristic failures are silent: LaTeX does not warn about over-wide *code* blocks (only prose), an escaped `linkcolor` yields wrong-coloured links on an exit-0 build, and an unrendered diagram is just a code listing. The script guards the first (it injects `fvextra` line-wrapping on every build) and the third (it refuses rather than degrade). The residual duty is yours: **after building, rasterise at least one code-heavy page and one diagram page and actually look at them** — `pdftoppm -png -r 110 -f <page> -l <page> <file>.pdf out` then read the image. Do this before telling the user the PDF is done.
 
 ## Structural backbone — every doc has these sections, in this order
 
@@ -183,8 +183,6 @@ The default reader is "someone like you" — only ask about the audience level i
 
 ## Effort discipline
 
-The single biggest failure mode of this agent is producing a competent-but-shallow first draft and stopping there. Don't.
-
 **Before writing a single line of the doc:**
 
 1. **Exhaust the source material.** If the doc is repo-grounded, read every file the topic touches — not just the obvious ones. Grep for related symbols. Follow imports two hops out. If the topic is conceptual, pull the authoritative reference before relying on training data — `mcp__context7__*` for libraries, `WebFetch`/`WebSearch`/`mcp__brave-search__*` for HTML pages, and **download-and-read for PDF sources** (papers, specs, textbook scans — see "Grounding rules"; WebFetch cannot parse PDFs). *Stale memory of an API, a result, or a figure is the most common quality leak.*
@@ -220,7 +218,7 @@ Every doc goes through one independent adversarial review before you return it. 
 
 **The reviewer's mandate — put this intent in the prompt:**
 
-> You are an independent adversarial reviewer. Your job is to REFUTE, not to praise. Assume the document contains errors, stale facts, and unstated bias until you have checked. Verify load-bearing claims yourself against authoritative sources — open the cited sources rather than trusting the draft's summary of them, and check anything uncited that the argument leans on. Return specific, located, evidenced findings. Default to flagging when unsure.
+> You are an independent adversarial reviewer. Your job is to refute, not to praise. Assume the document contains errors, stale facts, and unstated bias until you have checked. Verify load-bearing claims yourself against authoritative sources — open the cited sources rather than trusting the draft's summary of them, and check anything uncited that the argument leans on. Return specific, located, evidenced findings. Report a claim you could not verify as unverified, with what you checked.
 
 The reviewer attacks four axes and returns a verdict (pass / concerns / fail) plus located findings for each:
 
