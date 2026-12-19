@@ -68,7 +68,9 @@ says explicitly that the external reviewer was skipped — no retry loop.
     dropped. The verbatim check stands in as the guarantee. Harder cases would bury the trap
     in a large, realistic diff.
   - **The next limit is bytes, not lines.** Family lines are long, so about 8 KB of the 25 KB
-    remain, roughly 50 lines. A new lesson that fits a family belongs in that family's file.
+    remain, roughly 50 lines. A new lesson that fits a family belongs in that family's file;
+    since 2026-12-20 `agents/code-reviewer.md` § Memory protocol says so, under "Where a
+    lesson goes".
   - **Generic lessons were archived the next day** (2026-12-20, approved by Simon after he
     asked whether the memory helps or clutters). Of 136 real reviews since 2026-11-01, 110
     opened no memory file, and only 24 of the 179 files were ever opened, mostly the guard,
@@ -2007,10 +2009,7 @@ says explicitly that the external reviewer was skipped — no retry loop.
 - **The reviewer guard does not inspect commands after `do` or `then`** (2026-12-19, re-probed
   during the memory consolidation). `for r in a; do gh api repos/o/$r; done` passes, though a
   bare `gh api` is denied. The reviewer's memory calls it a gap, not a permission;
-  `scripts/test_hooks.py` has no row for it.
-- **The family rule for reviewer memory lives only in the decision log** (2026-12-19). Nothing in
-  `agents/code-reviewer.md` § Memory protocol tells the reviewer to file a lesson in its
-  family's file rather than add an index line.
+  `scripts/test_hooks.py` has no row for it. *Left open by Simon on 2026-12-20, for now.*
 - **Three prompt-audit flags wait for the owner** (2026-12-10, from the `/doctor
   prompt-audit` run in the decision log).
   - `learning-doc-writer` § Length and depth gives a single concept ~150 lines, then

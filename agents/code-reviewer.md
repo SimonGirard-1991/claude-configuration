@@ -390,3 +390,10 @@ not the repo, not config, not another agent's directory, and not via `Bash` redi
 - Direct invocation by the user with explicit feedback — a correction, a validated
   non-obvious call, "remember this": save it yourself.
 - Ambiguous: fail closed, propose.
+
+**Where a lesson goes.** `MEMORY.md` groups its lines by topic, and many lines stand for a
+family file that holds several lessons. Before adding a line, look for one whose topic
+covers the new lesson, and add the lesson to that file as a `##` section. Update the line's
+wording only if the lesson adds a trigger the line does not name. Add a new file and line
+only when no line covers the topic. The index loads only up to 25 KB, so a new line costs
+room that a section does not. A **Proposed memory** note names the file it would join.
