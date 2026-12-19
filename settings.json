@@ -107,7 +107,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "\"/Users/simongirard/.config/iterm2/it2\" handle-agent-hook"
           }
         ]
       }
@@ -117,7 +117,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "\"/Users/simongirard/.config/iterm2/it2\" handle-agent-hook"
           }
         ]
       }
@@ -127,7 +127,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "\"/Users/simongirard/.config/iterm2/it2\" handle-agent-hook"
           }
         ]
       }
@@ -147,7 +147,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "\"/Users/simongirard/.config/iterm2/it2\" handle-agent-hook"
           }
         ]
       }
@@ -157,7 +157,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "\"/Users/simongirard/.config/iterm2/it2\" handle-agent-hook"
           }
         ]
       }
@@ -191,7 +191,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "\"/Users/simongirard/.config/iterm2/it2\" handle-agent-hook"
           }
         ]
       }
@@ -220,7 +220,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "\"/Users/simongirard/.config/iterm2/it2\" handle-agent-hook"
           }
         ]
       }
@@ -230,7 +230,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "\"/Users/simongirard/.config/iterm2/it2\" handle-agent-hook"
           }
         ]
       }
@@ -250,7 +250,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "\"/Users/simongirard/.config/iterm2/it2\" handle-agent-hook"
           }
         ]
       }
@@ -260,7 +260,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "\"/Users/simongirard/.config/iterm2/it2\" handle-agent-hook",
+            "timeout": 5,
+            "async": true
           }
         ]
       }

@@ -56,6 +56,13 @@ says explicitly that the external reviewer was skipped — no retry loop.
   - **Smaller drift.** `client-comms` builds its PDFs with the `md2pdf` skill. Its line
     predated the skill and named the LuaLaTeX pipeline instead. `md2pdf` states its `-H`
     rule in the present tense, and two "now"s are gone from it and from the doc-writer.
+- **The iTerm2 hook on prompt submit runs async, with a 5 s timeout** (2026-11-29, from a
+  `/doctor` run). `it2 handle-agent-hook` under `UserPromptSubmit` had no timeout, so it ran
+  to the default 30 s and timed out on all 14 runs in the last 50 sessions: every prompt
+  waited about 30 s before Claude started. `async` keeps a prompt from waiting on it at all.
+  The timeout bounds a run when the script fails, which is what the owner saw make whole
+  sessions very slow before a timeout existed. The other `it2` entries are untouched: they
+  logged no slow runs.
 - **`socratic-tutor` is vendored from janestreet/agent_skills, and its triggers are split from
   `quiz`** (2026-11-10). The owner found Jane Street's skill (MIT, upstream commit `7c6715c`)
   and wanted it here with no conflict. It runs a live tutoring session in chat: a diagnostic,
