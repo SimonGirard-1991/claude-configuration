@@ -69,6 +69,21 @@ says explicitly that the external reviewer was skipped — no retry loop.
     in a large, realistic diff.
   - **The next limit is bytes, not lines.** Family lines are long, so about 8 KB of the 25 KB
     remain, roughly 50 lines. A new lesson that fits a family belongs in that family's file.
+  - **Generic lessons were archived the next day** (2026-12-20, approved by Simon after he
+    asked whether the memory helps or clutters). Of 136 real reviews since 2026-11-01, 110
+    opened no memory file, and only 24 of the 179 files were ever opened, mostly the guard,
+    sandbox and bug-planting procedures. Anthropic's "Components of agent memory" post
+    (2026-11) found that a "record only failures" rule cost Opus 5 and Opus 4.7 much of
+    memory's gain, and its docs advise a small top layer and pruning files nobody reads. So
+    29 index lines, holding 49 of the original lessons, moved to
+    `agent-memory/code-reviewer-archive/`, which the reviewer does not load: the 7 the pilot
+    showed redundant, and 22 generic review-method lessons no review had opened. The rest
+    stays: the environment, Simon's rules and calibration, verified tool traps, and every
+    file a real review opened. The index is now 71 lines and 11.2 KB. Links inside a family
+    now name the section, and links to an archived file say so. The snapshot before this
+    step is `backups/agent-memory-code-reviewer-20261220-consolidated.tar.gz`. No
+    measurement backs this step either; replaying three or four past PersonalFinance diffs
+    with and without the archive would.
 - **Agent and skill prompts lose their last boosters, and `quiz` stops saying the doc-writer
   cannot start sub-agents** (2026-12-10, from a `/doctor prompt-audit` run on Opus 5.5).
   - **Boosters.** `learning-doc-writer` drops "…stopping there. Don't.", and its reviewer
