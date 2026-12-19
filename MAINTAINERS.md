@@ -42,6 +42,33 @@ says explicitly that the external reviewer was skipped — no retry loop.
 
 ## Decision log
 
+- **The reviewer's memory is consolidated, and `evals/code-reviewer/` holds a benchmark seeded
+  from it** (2026-12-19, approved by Simon from a written proposal and a plain-language summary).
+  - **Why.** Claude Code shows a subagent the first 200 lines or 25 KB of its `MEMORY.md`. The
+    index had reached 179 lines and grew at the bottom, so the newest lessons would have been
+    cut first, silently. Memory is not in git; the snapshot is
+    `backups/agent-memory-code-reviewer-20261219.tar.gz`, with a checksum per file.
+  - **What changed.** 179 entries became 87: 92 were merged into 47 family files, 179 index
+    lines became 100 in 12 sections, and 16.6 KB became 16.8 KB. A merge copies each absorbed
+    body verbatim under a heading after its host's body. Only the index, the frontmatter and
+    the `[[links]]` changed, and a script proved every old body present, word for word. Each
+    index line now names its triggers instead of a bare title. One cut: the first paragraph of
+    `feedback_always_check_git_state.md`, which repeated the prompt's Freshness protocol.
+  - **Three entries were re-probed** and keep a dated correction under their text. The guard
+    now passes a quoted string that stays on one line; its denials hold for heredocs and
+    multi-line strings. The built-in `web-fetch` agent skips CLAUDE.md as well, and a fork
+    keeps its parent's tools. A setting can change the AGENTS.md fallback.
+  - **The benchmark could not measure the memory.** `evals/code-reviewer/cases.json` holds 10
+    cases, each a real miss from a feedback entry rebuilt as a small fixture. Eight traps were
+    proven by running them (javadoc, Python, Postgres 18.6, prometheus_client, pitest, vitest,
+    the scan gate's shell); the other two follow from reading the code.
+    Without any memory, Opus 5.5 at xhigh found all 12 seeded defects (one run per case,
+    graded blind, $10.21). The cases sit at the model's ceiling, as the
+    `java-reliability-messaging` ones did, so the planned with/without comparison was
+    dropped. The verbatim check stands in as the guarantee. Harder cases would bury the trap
+    in a large, realistic diff.
+  - **The next limit is bytes, not lines.** Family lines are long, so about 8 KB of the 25 KB
+    remain, roughly 50 lines. A new lesson that fits a family belongs in that family's file.
 - **Agent and skill prompts lose their last boosters, and `quiz` stops saying the doc-writer
   cannot start sub-agents** (2026-12-10, from a `/doctor prompt-audit` run on Opus 5.5).
   - **Boosters.** `learning-doc-writer` drops "…stopping there. Don't.", and its reviewer
@@ -1962,6 +1989,13 @@ says explicitly that the external reviewer was skipped — no retry loop.
 
 ## Known open questions
 
+- **The reviewer guard does not inspect commands after `do` or `then`** (2026-12-19, re-probed
+  during the memory consolidation). `for r in a; do gh api repos/o/$r; done` passes, though a
+  bare `gh api` is denied. The reviewer's memory calls it a gap, not a permission;
+  `scripts/test_hooks.py` has no row for it.
+- **The family rule for reviewer memory lives only in the decision log** (2026-12-19). Nothing in
+  `agents/code-reviewer.md` § Memory protocol tells the reviewer to file a lesson in its
+  family's file rather than add an index line.
 - **Three prompt-audit flags wait for the owner** (2026-12-10, from the `/doctor
   prompt-audit` run in the decision log).
   - `learning-doc-writer` § Length and depth gives a single concept ~150 lines, then
