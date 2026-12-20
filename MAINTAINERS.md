@@ -83,9 +83,18 @@ says explicitly that the external reviewer was skipped — no retry loop.
     stays: the environment, Simon's rules and calibration, verified tool traps, and every
     file a real review opened. The index is now 71 lines and 11.2 KB. Links inside a family
     now name the section, and links to an archived file say so. The snapshot before this
-    step is `backups/agent-memory-code-reviewer-20261220-consolidated.tar.gz`. No
-    measurement backs this step either; replaying three or four past PersonalFinance diffs
-    with and without the archive would.
+    step is `backups/agent-memory-code-reviewer-20261220-consolidated.tar.gz`.
+  - **A real-diff check found no loss** (2026-12-20). Two PersonalFinance commits each got
+    one planted defect from an archived lesson. In 3365310 (a 683-line diff), a helper was
+    inserted under another method's javadoc. In 8d13675 (1,036 lines), a test was weakened
+    so that a mutant ignoring the base checkpoint passed all 4,467 unit tests. Opus 5.5 at
+    xhigh reviewed each case once with the memory from before the archive and once with the
+    memory after it. All four reviews found their defect, at 🟡, graded blind. None opened
+    an archived file, and both vacuous-test reviews ran that mutant on their own. Cost:
+    $12.12. With one run per arm and two lessons, it shows no loss, not that none exists.
+    Building the cases taught one thing: a defect planted where existing tests catch it
+    proves nothing. The first try at a third case (income records out of date order) was
+    caught by three tests and dropped.
 - **Agent and skill prompts lose their last boosters, and `quiz` stops saying the doc-writer
   cannot start sub-agents** (2026-12-10, from a `/doctor prompt-audit` run on Opus 5.5).
   - **Boosters.** `learning-doc-writer` drops "…stopping there. Don't.", and its reviewer
